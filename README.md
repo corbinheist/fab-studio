@@ -12,6 +12,7 @@ fab-studio/
 ├── .python-version
 ├── LICENSE
 ├── NOTICE
+├── AGENTS.md
 ├── CLAUDE.md
 ├── Makefile
 ├── src/fab_studio/

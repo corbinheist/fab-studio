@@ -1,0 +1,27 @@
+# Python and uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Generated fabrication artifacts (regenerated from specs/ and code)
+out/*
+!out/.gitkeep
+
+# CAD and desktop editor backups
+*.FCBak
+*.FCStd1
+*.blend1
+*.blend2
+*.tmp
+
+# OS and local private mirror denylist
+.DS_Store
+Thumbs.db
+.local-leak-patterns

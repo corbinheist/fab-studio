@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fab-studio"
+version = "0.2.0"
+description = "Reusable parametric CAD, 4040/EIA rack primitives, soft-goods patterning, BOM, and verification toolkit"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "build123d>=0.9",
+    "ezdxf>=1.3",
+    "pydantic>=2.10",
+    "pypdf>=5.0",
+    "pyyaml>=6.0",
+    "reportlab>=4.2",
+    "shapely>=2.0",
+    "svgwrite>=1.4",
+    "trimesh>=4.5",
+]
+
+[project.scripts]
+fab-studio = "fab_studio.cli:main"
+
+[dependency-groups]
+dev = [
+    "ocp-vscode>=2.6",
+    "pytest>=8.3",
+    "ruff>=0.9",
+    "types-pyyaml>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fab_studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+include = ["src/fab_studio", "tests"]
+typeCheckingMode = "standard"
